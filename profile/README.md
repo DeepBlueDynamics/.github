@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://deepbluedynamics.com/og-preview.png" width="700" alt="Deep Blue Dynamics" />
+<img src="./banner.jpg" width="700" alt="Deep Blue Dynamics" />
 
 <br/>
 <br/>

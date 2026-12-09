@@ -91,6 +91,6 @@ irm https://deepbluedynamics.com/nemesis8/install.ps1 | iex
 
 <div align="center">
 
-`kord@deepbluedynamics.com` &nbsp;·&nbsp; Singapore / U.S. &nbsp;·&nbsp; [About & Corporate Structure](https://deepbluedynamics.com/about)
+`kord@deepbluedynamics.com` &nbsp;·&nbsp; DeepBlue Dynamics, LLC (Wyoming LLC) &nbsp;·&nbsp; [About](https://deepbluedynamics.com/about)
 
 </div>

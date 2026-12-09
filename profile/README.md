@@ -5,78 +5,92 @@
 <br/>
 <br/>
 
-**Agentic infrastructure. Container-native. Production-ready.**
+**Assured PNT (APNT / ASPNT) & hull-resident maritime autonomy in deterministic Rust.**
 
-[![Site](https://img.shields.io/badge/Site-0055CC?style=flat-square&logo=googlechrome&logoColor=white)](https://deepbluedynamics.com)
-[![Docs](https://img.shields.io/badge/Docs-0055CC?style=flat-square&logo=gitbook&logoColor=white)](https://deepbluedynamics.com/docs)
+[![SEXTANT](https://img.shields.io/badge/SEXTANT_APNT-0055CC?style=flat-square&logo=googlechrome&logoColor=white)](https://deepbluedynamics.com/sextant)
+[![Meridian](https://img.shields.io/badge/Meridian_OS-0055CC?style=flat-square&logo=compass&logoColor=white)](https://deepbluedynamics.com)
+[![Toolchain](https://img.shields.io/badge/Engineering_Toolchain-0055CC?style=flat-square&logo=rust&logoColor=white)](https://deepbluedynamics.com/fleet)
+[![Signal Log](https://img.shields.io/badge/Signal_Log-0055CC?style=flat-square&logo=rss&logoColor=white)](https://deepbluedynamics.com/blog)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/DeepBlueDynamics)
 
 </div>
 
 ---
 
-DeepBlue Dynamics builds open source agentic tooling for the marine electronics market. DeepBlue's promise: agents and people can ask questions of a boat's instruments, logs and documents, on board and without a connection.
+DeepBlue Dynamics builds deterministic, hull-resident maritime Rust systems for **Assured Positioning, Navigation, and Timing (APNT / ASPNT)**, passive RF spectrum awareness, and autonomous marine navigation — engineered to operate continuously when GNSS and satcom are jammed, spoofed, or dark.
 
+* **[SEXTANT (Commercial & Naval APNT)](https://deepbluedynamics.com/sextant)** &nbsp;·&nbsp; **[Meridian (Autonomous Marine OS)](https://deepbluedynamics.com)** &nbsp;·&nbsp; **[Engineering Toolchain](https://deepbluedynamics.com/fleet)** &nbsp;·&nbsp; **[Signal Log](https://deepbluedynamics.com/blog)**
+
+## Maritime & Assured PNT Platforms
+
+### [SEXTANT](https://deepbluedynamics.com/sextant) — Commercial & Naval Assured PNT (APNT / ASPNT)
+
+Hull-resident, no-GC Rust sensor-fusion and bridge integrity stack for commercial shipping corridors, offshore energy, coast guard, naval patrol craft, and USVs.
+
+SEXTANT cross-validates NMEA 0183 / NMEA 2000 / Signal K buses, gyro/INS dead-reckoning, Doppler/STW logs, radar/bathymetric fixes, precision OCXO holdover timing, passive RF/VHF spectrum monitoring ([`hertz`](https://github.com/DeepBlueDynamics/hertz)), and tamper-evident flight-recorder shards ([`lume`](https://github.com/DeepBlueDynamics/lume)) — 100% air-gapped and EMCON-ready with zero cloud or satnav dependency.
+
+### [Meridian](https://deepbluedynamics.com) — Autonomous Marine OS & 6-DOF Signal K Proving Ground
+
+Local-first marine navigation, polar modeling, ensemble weather routing, and live 6-DOF vessel digital twin running directly on vessel edge hardware.
+
+## Open-Source APNT & Maritime Rust Primitives
+
+Published on GitHub and distributed as prebuilt packages on npm:
+
+### [`lume`](https://github.com/DeepBlueDynamics/lume) — Columnar Time-Series Flight Recorder (`Lume TI`) & Hybrid Retrieval Engine
+
+Minimal-dependency Rust engine combining Apache DataFusion SQL over columnar time-series telemetry, roaring bitmaps, BLAKE3-verified local shards, BM25 + vector search, and an entity graph. Powers SEXTANT's bridge flight recorder and Meridian's on-vessel telemetry and manual store.
+
+Prebuilt CLI & MCP binary on npm:
+
+```sh
+npm install -g @deepbluedynamics/lume
 ```
-interfaces   →   orchestration   →   services
-  hyperia          nemesis8         nuts.services
+
+*(Signal K vessel recorder plugin also available on npm as [`signalk-lume-ti`](https://www.npmjs.com/package/signalk-lume-ti).)*
+
+### [`hertz`](https://github.com/DeepBlueDynamics/hertz) — Multi-Dongle RTL-SDR & Marine VHF Spectrum Receiver Daemon
+
+Scanning RTL-SDR receiver (`hertzd` daemon + `hertz` console) engineered for passive marine VHF and RF environment monitoring, demodulation, squelch, and 100% on-device signal & voice transcription with zero external API calls. Powers SEXTANT's passive RF & VHF Spectrum Guard.
+
+Prebuilt binaries on npm:
+
+```sh
+npm install -g @deepbluedynamics/hertz
 ```
 
-## Projects
+## Open-Source Internal Engineering & Verification Toolchain
 
-| Project | | Description |
-|---------|---|-------------|
-| **[meridian](https://github.com/DeepBlueDynamics/meridian)** | vessel navigation | Next-generation navigation for vessels. |
-| **[lume](https://github.com/DeepBlueDynamics/lume)** | search + telemetry | Documents and time-series telemetry in one store: BM25, embeddings, a knowledge graph and Signal K SQL in one Rust binary that runs on the boat's Raspberry Pi. |
-| **[hertz](https://github.com/DeepBlueDynamics/hertz)** | marine radio | Multi-dongle RTL-SDR receiver in Rust tuned for marine VHF: NFM/AM demodulation, squelch, every transmission recorded and transcribed on-device, served over REST, WebSocket and SSE. |
-| **[nemesis8](https://github.com/DeepBlueDynamics/nemesis8)** | agent runtime | Run every AI coding agent in containers, at once: one binary, eleven providers, persistent sessions, a curated bench of MCP tools. |
-| **[hyperia](https://github.com/DeepBlueDynamics/hyperia)** | terminal interface | Terminal emulator built for agents: MCP server, built-in agent harness, Whisper transcription, local and ElevenLabs voices, agent-to-agent messaging, scheduled sticky notes, web panes beside your shells, and a human in control of every action. |
-| **[grubcrawler](https://github.com/DeepBlueDynamics/grubcrawler)** | web crawler | Agentic web crawler in one container: clean markdown from any URL, PDFs with OCR, Ghost Protocol vision fallback, MCP server for your coding agent. |
-| **[shivvr](https://github.com/DeepBlueDynamics/shivvr)** | document embeddings | Ephemeral semantic embedding & cognitive agent service. |
-| **[ferricula](https://github.com/DeepBlueDynamics/ferricula-alpha)** | agent memory | Memory engine and cognition stack for language-model agents: experience that decays, evidence kept verbatim, hybrid recall, dream cycles. |
+Internal multi-agent development, simulation, and hardware-in-the-loop verification toolchain used to build, test, and verify SEXTANT and Meridian:
 
-### Get started with nemesis8
+### [`hyperia`](https://github.com/DeepBlueDynamics/hyperia)
 
-```bash
+Cross-platform dual-operator & multi-agent terminal surface with structured inter-pane auditability and VHF radio bridge integration.
+
+```sh
 # macOS / Linux
-curl -sSL https://nemesis8.nuts.services/install.sh | bash
+curl -fsSL https://deepbluedynamics.com/hyperia/install.sh | sh
 
 # Windows
-irm https://nemesis8.nuts.services/install.ps1 | iex
+irm https://deepbluedynamics.com/hyperia/install.ps1 | iex
 ```
 
-```bash
-nemesis8 --provider claude interactive
-```
+### [`nemesis8`](https://github.com/DeepBlueDynamics/nemesis8)
 
-> **nemesis8 is the kernel. Everything else plugs into it.**
+Containerized multi-harness agent runtime and isolated verification environment backed by Lume TI telemetry.
 
-## nuts.services
+```sh
+# macOS / Linux
+curl -fsSL https://deepbluedynamics.com/nemesis8/install.sh | sh
 
-Hosted production endpoints — single sign-on through NUTS auth.
-
-| Service | Endpoint | Description |
-|---------|----------|-------------|
-| **auth** | [auth.nuts.services](https://auth.nuts.services) | Platform identity — JWT + `ahp_` API tokens that every service verifies |
-| **shivvr** | [shivvr.nuts.services](https://shivvr.nuts.services) | Ephemeral embedding + hybrid search: GTR-T5, EmbeddingGemma 2, SigLIP image embeddings |
-| **grub** | [grub.nuts.services](https://grub.nuts.services) | Hosted grubcrawler: markdown from any URL, PDFs, MCP at `/mcp/` |
-| **tunnel** | [tunnel.nuts.services](https://tunnel.nuts.services) | Expose localhost to the internet |
-| **sdrrand** | [sdrrand.nuts.services](https://sdrrand.nuts.services) | True-random entropy relay — hardware randomness from radio (RTL-SDR) |
-
----
-
-```
-The container is the contract.
-Agents must be portable.
-Memory must be external.
-Interfaces should disappear.
-Systems must compose.
+# Windows
+irm https://deepbluedynamics.com/nemesis8/install.ps1 | iex
 ```
 
 ---
 
 <div align="center">
 
-[deepbluedynamics.com](https://deepbluedynamics.com) &nbsp;·&nbsp; [docs](https://deepbluedynamics.com/docs)
+`kord@deepbluedynamics.com` &nbsp;·&nbsp; Singapore / U.S. &nbsp;·&nbsp; [About & Corporate Structure](https://deepbluedynamics.com/about)
 
 </div>
